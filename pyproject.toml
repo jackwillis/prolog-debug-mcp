@@ -1,0 +1,26 @@
+[project]
+name = "prolog-debug-mcp"
+version = "0.1.0"
+description = "MCP server exposing SWI-Prolog as a debugging/diagnostic reasoning engine"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "janus-swi>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prolog_debug_mcp"]
+
+[project.scripts]
+prolog-debug-mcp = "prolog_debug_mcp.server:main"
