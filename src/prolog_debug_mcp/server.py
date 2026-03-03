@@ -29,7 +29,9 @@ TOOLS = [
     Tool(
         name="assert_dependency",
         description="Add a dependency relationship: service depends on depends_on. "
-        "Use this to model your system architecture.",
+        "IMPORTANT: Prolog uses exact string matching — 'webapp', 'web-app', and 'WebApp' "
+        "are three different services. Call get_status first to check existing names. "
+        "Use lowercase_underscores consistently.",
         inputSchema={
             "type": "object",
             "properties": {
@@ -48,7 +50,8 @@ TOOLS = [
     Tool(
         name="assert_error",
         description="Record an observed error or symptom for a service. "
-        "Use this to document what's failing.",
+        "Service name must exactly match what was used in assert_dependency — "
+        "call get_status to verify. Use snake_case for symptom names.",
         inputSchema={
             "type": "object",
             "properties": {
@@ -66,9 +69,11 @@ TOOLS = [
     ),
     Tool(
         name="find_root_causes",
-        description="Find all possible root causes for a service's errors by tracing "
-        "through the dependency graph. Returns the symptom and the path from "
-        "the failing service to the root cause.",
+        description="Trace through the dependency graph to find root causes of a service's errors. "
+        "Returns each root cause with the full causal path. "
+        "Only finds causes through asserted dependencies — if a dependency is missing "
+        "from the graph, its failure won't appear. If results seem incomplete, "
+        "call get_status to verify the graph is correct before concluding.",
         inputSchema={
             "type": "object",
             "properties": {
@@ -82,8 +87,10 @@ TOOLS = [
     ),
     Tool(
         name="suggest_checks",
-        description="Get a list of services to check based on dependencies. "
-        "Useful when you know something is wrong but haven't identified symptoms yet.",
+        description="List all dependencies of a service to investigate. "
+        "Use this before recording errors, when you know something is wrong but "
+        "haven't identified which services are failing. "
+        "Once you have error data, use find_root_causes instead.",
         inputSchema={
             "type": "object",
             "properties": {
